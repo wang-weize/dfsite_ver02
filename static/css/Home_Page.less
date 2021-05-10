@@ -1,0 +1,299 @@
+/* css 初始化 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+li {
+    list-style: none;
+}
+
+/* 声明字体 */
+@font-face {
+    font-family: eletronicFont;
+    src: url(../fonts/DS-DIGIT.TTF);
+}
+
+@font-face {
+    font-family: ZhangHaiShanRuiXianTi;
+    src: url(../fonts/ziti.ttf);
+}
+
+body {
+    background: url(../images/bg01.jpg) no-repeat top center;
+    background-size: cover;
+    line-height: 1.15;
+}
+
+h1 {
+    font-family: ZhangHaiShanRuiXianTi;
+    font-size: 1.15rem;
+    color: #FFEB7B;
+    /* text-decoration: underline; */
+    padding-top: 2rem;
+    text-align: center;
+    line-height: 1.2rem;
+    text-shadow: 0px 0px 5px #FFEB7B;
+}
+
+h2 {
+    font-family: ZhangHaiShanRuiXianTi;
+    font-size: .4rem;
+    color: #ffffff;
+    /* text-decoration: underline; */
+    padding-top: .875rem;
+    padding-bottom: 1.2rem;
+    text-align: center;
+    line-height: .5rem;
+    /* text-shadow: 0px 0px 5px #ffffff; */
+}
+
+// 链接的效果（无下划线）
+a {
+    text-decoration: none;
+}
+
+// 动态背景图
+.map {
+    position: relative;
+    height: 10.125rem;
+    margin-top: -4rem;
+    z-index: -1;
+
+    .map1 {
+        width: 6.475rem;
+        height: 6.475rem;
+        position: absolute;
+        // 保证水平居中和垂直居中
+        top: 57%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: url(../images/map.png);
+        // 保证页面缩放中间的球体图也跟着缩放
+        background-size: 100% 100%;
+        opacity: 0.3;
+    }
+
+    .map2 {
+        position: absolute;
+        top: 57%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 8.0375rem;
+        height: 8.0375rem;
+        background: url(../images/lbx.png);
+        background-size: 100% 100%;
+        animation: rotate1 15s linear infinite;
+        opacity: 0.6;
+        // overflow: hidden;
+    }
+
+    .map3 {
+        position: absolute;
+        top: 57%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 7.075rem;
+        height: 7.075rem;
+        background: url(../images/jt.png);
+        background-size: 100% 100%;
+        animation: rotate2 10s linear infinite;
+        opacity: 0.6;
+        // overflow: hidden;
+    }
+
+    // 让map2里面的图片lbx.png旋转起来
+    @keyframes rotate1 {
+        from {
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
+
+        to {
+            transform: translate(-50%, -50%) rotate(360deg);
+        }
+    }
+
+    // 让map3里面的图片jt.png旋转起来
+    @keyframes rotate2 {
+        from {
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
+
+        to {
+            transform: translate(-50%, -50%) rotate(-360deg);
+        }
+    }
+}
+
+.mainbox {
+    display: flex;
+    margin-left: 4rem;
+    margin-right: 4rem;
+    margin-top: -6.5rem;
+    padding: .125rem .125rem 0;
+
+    // 分三列
+    .column {
+        flex: 4;
+        margin: 0 0.25rem .2rem;
+        height: 4rem;
+        // background-color: rgba(0, 0, 0, 0.3);
+        background: url(../images/line.png) rgba(0, 0, 0, 0.3);
+        border: 1px solid #02a6b5;
+        border-radius: .125rem;
+    }
+
+    // 三个框内标题
+    h3 {
+        font-family: ZhangHaiShanRuiXianTi;
+        height: .6rem;
+        color: #ffffff;
+        line-height: .6rem;
+        text-align: center;
+        font-size: .45rem;
+        margin-top: 0.6rem;
+        // font-weight: 400;
+    }
+
+    // 第一个框内，选择API
+    .select_api {
+        text-align: center;
+        margin-top: 0.2rem;
+    }
+
+    .select_api select {
+        font-family: "Microsoft Yahei";
+        text-align: center;
+        text-align-last: center;
+        font-size: .375rem;
+        font-weight: 300;
+        color: paleturquoise;
+        border-radius: .0625rem;
+        background-color: rgba(255, 255, 255, 0.1)
+    }
+
+    .select_api select option {
+        font-family: "Microsoft Yahei";
+        font-weight: 300;
+        color: black;
+        background-color: skyblue;
+    }
+
+    .api_button {
+        display: block;
+        margin: 0 auto;
+        margin-top: 0.7rem;
+        width: 3rem;
+        height: .675rem;
+        font-family: ZhangHaiShanRuiXianTi;
+        font-size: .45rem;
+        font-weight: 700;
+        color: #ffffff;
+        background-color: rgba(0, 0, 0, 0.4);
+        border: 1px solid #ffffff;
+        box-sizing: border-box;
+        border-radius: .125rem;
+        cursor: pointer;
+        outline: none;
+    }
+
+    // 第二个框内，选择网络
+    .select_net {
+        text-align: center;
+        margin-top: 0.2rem;
+    }
+
+    .select_net select {
+        font-family: "Microsoft Yahei";
+        text-align: center;
+        text-align-last: center;
+        font-size: .375rem;
+        font-weight: 300;
+        color: paleturquoise;
+        border-radius: .0625rem;
+        background-color: rgba(255, 255, 255, 0.1)
+    }
+
+    .select_net select option {
+        font-family: "Microsoft Yahei";
+        font-weight: 300;
+        color: black;
+        background-color: skyblue;
+    }
+
+    .net_button {
+        display: block;
+        margin: 0 auto;
+        margin-top: 0.7rem;
+        width: 3rem;
+        height: .675rem;
+        font-family: ZhangHaiShanRuiXianTi;
+        font-size: .45rem;
+        font-weight: 700;
+        color: #ffffff;
+        background-color: rgba(0, 0, 0, 0.4);
+        border: 1px solid #ffffff;
+        box-sizing: border-box;
+        border-radius: .125rem;
+        cursor: pointer;
+        outline: none;
+    }
+
+    // 第三个框内，选择自定义
+    .custom {
+        text-align: center;
+    }
+
+    .custom_button {
+        display: block;
+        margin: 0 auto;
+        margin-top: 1.43rem;
+        width: 3rem;
+        height: .675rem;
+        font-family: ZhangHaiShanRuiXianTi;
+        font-size: .45rem;
+        font-weight: 700;
+        color: #ffffff;
+        background-color: rgba(0, 0, 0, 0.4);
+        border: 1px solid #ffffff;
+        box-sizing: border-box;
+        border-radius: .125rem;
+        cursor: pointer;
+        outline: none;
+    }
+}
+
+// 下方查看具体流程一行
+.show_line {
+    margin: 0 auto;
+    width: 15rem;
+    margin-top: 0.5rem;
+    height: 1rem;
+    text-align: center;
+}
+
+.show_line .show_guide {
+    display: inline-block;
+    line-height: 1rem;
+    font-family: ZhangHaiShanRuiXianTi;
+    font-size: 0.45rem;
+    color: #ffffff;
+}
+
+.show_line .show_button {
+    display: inline-block;
+    margin: 0 auto;
+    width: 2.5rem;
+    height: .6rem;
+    font-family: ZhangHaiShanRuiXianTi;
+    font-size: .4rem;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 1px solid #ffffff;
+    box-sizing: border-box;
+    border-radius: .125rem;
+    cursor: pointer;
+    outline: none;
+}

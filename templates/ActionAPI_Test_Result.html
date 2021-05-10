@@ -1,0 +1,100 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>测试结果-API</title>
+  <link rel="stylesheet" href="{% static 'css/Show_Result.css' %}" />
+</head>
+
+<body>
+  <!-- 头部的盒子 -->
+  <header>
+    <h1>测试结果</h1>
+    <!-- <div class="showTime"></div> -->
+    <!-- 展示时间的代码 -->
+    <!-- <script>
+      var t = null;
+      t = setTimeout(time, 1000); //开始运行
+      function time() {
+        clearTimeout(t); //清除定时器
+        dt = new Date();
+        var y = dt.getFullYear();
+        var mt = dt.getMonth() + 1;
+        var day = dt.getDate();
+        var h = dt.getHours(); //获取时
+        var m = dt.getMinutes(); //获取分
+        var s = dt.getSeconds(); //获取秒
+        document.querySelector(".showTime").innerHTML =
+          "当前时间：" + y + "年" + mt + "月" + day + "日-" + h + "时" + m + "分" + s + "秒";
+        t = setTimeout(time, 1000); //设定定时器，循环运行
+      }
+    </script> -->
+  </header>
+
+  <!-- 页面主体部分 -->
+  <section class="mainbox">
+    <!-- 左侧一列三个 -->
+    <div class="column">
+      <div class="panel_left">
+        <h2>各攻击手段攻击该API的成功率</h2>
+        <div class="chart1">图表</div>
+        <div class="panel-footer"></div>
+      </div>
+      <div class="panel_left">
+        <h2>该API的拒识率(FRR)</h2>
+        <div class="chart2">图表</div>
+        <div class="panel-footer"></div>
+      </div>
+      <div class="panel_left">
+        <h2>该API的误识率(FAR)</h2>
+        <div class="chart3">图表</div>
+        <div class="panel-footer"></div>
+      </div>
+    </div>
+    <div class="column">
+      <!-- 中间下方最大的模块 -->
+      <div class="map">
+        <!-- 中间的球体图 -->
+        <div class="map1"></div>
+        <div class="map2"></div>
+        <div class="map3"></div>
+      </div>
+    </div>
+    <div class="column">
+      <!-- 右侧一列三个 -->
+      <div class="panel_right">
+        <h2>该API与DEA-NET对比</h2>
+        <div class="chart4">图表</div>
+        <div class="panel-footer"></div>
+      </div>
+      <!-- 得分显示模块 -->
+      <div class="score">
+        <ul>
+          <li>SCORE:</li>
+          <li>{% widthratio score|add:200.00 2.00 1.00 %}</li>
+        </ul>
+      </div>
+      <!-- 给分原则依据、测试样本量模块 -->
+      <div class="text">这里显示给分原则依据、测试样本量。<br> 给分依据：score = 1 - 0.5 * (FRR + FAR)</div>
+    </div>
+  </section>
+
+  <script>
+      var frrdata = [{{ a.frr|safe }}, 5];
+      var fardata = [{{ a.far|safe }}, 5];
+
+      var sum = ({{ a.alae }} + {{ a.lipsync }} + {{ a.dflab }} + {{ a.faceswap }} + {{ a.fswgan }}) / 5;
+      var dataApi = [{{ a.faceswap|safe }}, {{ a.dflab|safe }}, {{ a.fswgan|safe }}, {{ a.lipsync|safe }}, {{ a.alae|safe }}, sum];
+      var dataApi2 = [{{ a.frr|safe }}, {{ a.far|safe }}, {{ a.faceswap|safe }}, {{ a.dflab|safe }}, {{a.fswgan|safe}}, {{a.lipsync|safe}}, {{a.alae|safe}}];
+  </script>
+  <script src="{% static 'js/flexible.js' %}"></script>
+  <script src="{% static 'js/echarts.min.js' %}"></script>
+  <script src="{% static 'js/Show_API_Result.js' %}"></script>
+</body>
+
+</html>

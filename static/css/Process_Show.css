@@ -1,0 +1,304 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+li {
+  list-style: none;
+}
+@font-face {
+  font-family: eletronicFont;
+  src: url(../fonts/DS-DIGIT.TTF);
+}
+@font-face {
+  font-family: ZhangHaiShanRuiXianTi;
+  src: url(../fonts/ziti.ttf);
+}
+body {
+  background: url(../images/bg01.jpg) no-repeat top center;
+  background-size: cover;
+  line-height: 1.15;
+}
+header {
+  position: relative;
+  height: 1.25rem;
+  background: url(../images/head_bg.png) no-repeat;
+  background-size: 100% 100%;
+}
+header h1 {
+  font-family: ZhangHaiShanRuiXianTi;
+  font-size: 0.65rem;
+  color: #FFEB7B;
+  padding-top: 0.0625rem;
+  text-align: center;
+  line-height: 1rem;
+}
+header .showTime {
+  position: absolute;
+  right: 0.375rem;
+  top: 0;
+  line-height: 0.9375rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.25rem;
+}
+.mainbox {
+  display: flex;
+  min-width: 1024px;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0.125rem 0.125rem 0;
+}
+.mainbox .column {
+  flex: 3;
+  margin: 0 0.125rem 0.1875rem;
+}
+.mainbox .column:nth-child(1) {
+  flex: 2;
+}
+.mainbox .column:nth-child(4) {
+  flex: 4;
+}
+.mainbox h2 {
+  height: 0.6rem;
+  color: #ffffff;
+  line-height: 0.6rem;
+  text-align: center;
+  font-size: 0.3rem;
+  font-weight: 400;
+}
+.mainbox .choice h2 {
+  height: 0.6rem;
+  line-height: 0.6rem;
+  text-align: center;
+  font-family: ZhangHaiShanRuiXianTi;
+  font-size: 0.5rem;
+  font-weight: 700;
+  color: #FFEB7B;
+}
+.mainbox .choice h3 {
+  margin-top: 0.2rem;
+  height: 0.6rem;
+  line-height: 0.6rem;
+  text-align: center;
+  font-family: ZhangHaiShanRuiXianTi;
+  font-size: 0.4rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.mainbox .choice button {
+  display: block;
+  position: relative;
+  margin: 0 auto;
+  margin-top: 0.3rem;
+  width: 2rem;
+  height: 0.5rem;
+  font-size: 0.25rem;
+  color: #FFFFFF;
+  background-color: rgba(0, 0, 0, 0.4);
+  border: 1px solid #02a6b567;
+  cursor: pointer;
+  outline: none;
+}
+.mainbox .choice button.on {
+  left: 0.1rem;
+  top: 0.1rem;
+  color: #43D4E8;
+  font-weight: 700;
+}
+.mainbox .choice button.on::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #02a6b5;
+  border-left: 2px solid #02a6b5;
+}
+.mainbox .choice button.on::after {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid #02a6b5;
+  border-right: 2px solid #02a6b5;
+}
+.mainbox .panel_video {
+  position: relative;
+  height: 3.875rem;
+  padding: 0 0.1875rem 0.5rem;
+  border: 1px solid rgba(25, 186, 139, 0.17);
+  margin-bottom: 0.1875rem;
+  background: url(../images/line.png) rgba(255, 255, 255, 0.03);
+}
+.mainbox .panel_video::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-left: 2px solid #02a6b5;
+  border-top: 2px solid #02a6b5;
+  content: "";
+}
+.mainbox .panel_video::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #02a6b5;
+  border-top: 2px solid #02a6b5;
+  content: "";
+}
+.mainbox .panel_video .panel-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+.mainbox .panel_video .panel-footer::before {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-left: 2px solid #02a6b5;
+  border-bottom: 2px solid #02a6b5;
+  content: "";
+}
+.mainbox .panel_video .panel-footer::after {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #02a6b5;
+  border-bottom: 2px solid #02a6b5;
+  content: "";
+}
+.mainbox .panel_video .video {
+  margin: 0 auto;
+  height: 3.06rem;
+  width: 5.44rem;
+  border: 1px solid #02a6b5;
+  border-radius: 0.0625rem;
+}
+.mainbox .test {
+  position: relative;
+  height: 1.2rem;
+  border: 1px solid rgba(25, 186, 139, 0.17);
+  background: rgba(101, 132, 22, 0.1);
+  padding: 0.1rem;
+}
+.mainbox .test::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  content: "";
+  width: 30px;
+  height: 10px;
+  border-top: 2px solid #02a6b5;
+  border-left: 2px solid #02a6b5;
+}
+.mainbox .test::after {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  content: "";
+  width: 30px;
+  height: 10px;
+  border-bottom: 2px solid #02a6b5;
+  border-right: 2px solid #02a6b5;
+}
+.mainbox .test ul {
+  display: flex;
+}
+.mainbox .test ul li {
+  position: relative;
+  flex: 1;
+  line-height: 1rem;
+  text-align: center;
+  font-family: eletronicFont;
+}
+.mainbox .test ul li:nth-child(1) {
+  padding-left: 0.5rem;
+  font-size: 0.5rem;
+  color: #43D4E8;
+}
+.mainbox .test ul li:nth-child(2) {
+  line-height: 1.3rem;
+}
+.mainbox .test ul li:nth-child(2) button {
+  cursor: pointer;
+  background-color: transparent;
+  border: transparent;
+  font-size: 0.85rem;
+  color: #ffeb7b;
+  text-align: center;
+  font-family: eletronicFont;
+  outline: none;
+}
+.mainbox .text {
+  position: relative;
+  margin-top: 0.2rem;
+  height: 2.47rem;
+  font-size: 0.3rem;
+  color: #ffffff;
+  border: 1px solid rgba(25, 186, 139, 0.17);
+  background: rgba(101, 132, 22, 0.1);
+  padding: 0.1875rem;
+}
+.mainbox .text::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  content: "";
+  width: 30px;
+  height: 10px;
+  border-top: 2px solid #02a6b5;
+  border-left: 2px solid #02a6b5;
+}
+.mainbox .text::after {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  content: "";
+  width: 30px;
+  height: 10px;
+  border-bottom: 2px solid #02a6b5;
+  border-right: 2px solid #02a6b5;
+}
+.mainbox .panel_chart {
+  position: relative;
+  margin-top: 0.2rem;
+  height: 7.93rem;
+  padding: 0 0.1875rem 0.5rem;
+  border: 1px solid rgba(25, 186, 139, 0.17);
+  background: rgba(101, 132, 22, 0.1);
+}
+.mainbox .panel_chart::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  content: "";
+  width: 30px;
+  height: 10px;
+  border-top: 2px solid #02a6b5;
+  border-left: 2px solid #02a6b5;
+}
+.mainbox .panel_chart::after {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  content: "";
+  width: 30px;
+  height: 10px;
+  border-bottom: 2px solid #02a6b5;
+  border-right: 2px solid #02a6b5;
+}
+.mainbox .chart {
+  height: 7.5rem;
+}

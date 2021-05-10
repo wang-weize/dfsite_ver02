@@ -1,0 +1,269 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API_Test</title>
+    <link rel="stylesheet" href="{% static 'css/API_Test.css' %}" />
+    <script src="{% static 'js/API_Test.js' %}"></script>
+</head>
+
+<body>
+    <header>
+        <div>
+            <div class="title">抗Deepfake攻击性能分析</div>
+            <div class="subtitle">
+                我们将使用我们服务器上的攻击手段攻击你选择的模型，并给出详细测试结果
+            </div>
+            <form action="show" method="POST" >
+                {% csrf_token %}
+            <div class="select_api_and_weapon">
+                <div>请选择要测试的API：</div>
+                <div>
+                    <select name="api_name">
+                        {% for api in api_list %}
+                            <option value="{{ api.id }}">{{ api.API }}</option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+                <div>请选择要测试的防御网络：</div>
+                <div>
+                    <select name="defense_name">
+                        {% for defense in defense_list %}
+                            <option value="{{ defense.id }}">{{ defense.NNname }}</option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+                <div>
+                    请选择攻击端工具：&nbsp;
+                </div>
+                <div>
+                    <label>
+                        <input type="checkbox" name="attack_method"
+                            value="DEEPFAKES/FACESWAP">DEEPFAKES/FACESWAP&nbsp;&nbsp;
+                    </label>
+                    <label>
+                        <input type="checkbox" name="attack_method" value="DEEPFACELAB">DEEPFACELAB&nbsp;&nbsp;
+                    </label>
+                    <label>
+                        <input type="checkbox" name="attack_method" value="FACESWAP-GAN">FACESWAP-GAN&nbsp;&nbsp;
+                    </label>
+                    <label>
+                        <input type="checkbox" name="attack_method" value="LIP-SYNC(CVPR 2020)">LIP-SYNC(CVPR
+                        2020)&nbsp;&nbsp;
+                    </label>
+                    <label>
+                        <input type="checkbox" name="attack_method" value="ALAE(CVPR 2020)">ALAE(CVPR 2020)
+                    </label>
+                </div>
+                <div>
+                    <button type="submit">开 始 测 试</button>
+                </div>
+            </div>
+            </form>
+        </div>
+    </header>
+
+    <section>
+        <div class="test_result">
+            <div>测试结果</div>
+            <div>可能需要一定的时间，请耐心等待</div>
+            <table class="yours">
+                <caption class="yours_title">你的产品</caption>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </table>
+            <table class="ours">
+                <caption class="ours_title">我们的产品</caption>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <div class="product_recommendation">
+            <div>尝试用我们的防御端技术来加固</div>
+            <div class="our_advantages">
+                <div>我们的优势：</div>
+            </div>
+            <div class="reinforcement_method">
+                <div>
+                    加固方式：
+                </div>
+            </div>
+            <div class="check_result">
+                <button>点击此处查看加固后的测试结果</button>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="reinforcement_result">
+            <div>加固后的结果对比</div>
+            <div>可能需要一定的时间，请耐心等待</div>
+            <table class="yours">
+                <caption class="yours_title">你的产品</caption>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </table>
+            <table class="ours">
+                <caption class="ours_title">经过我们加固后的产品</caption>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <div class="our_team">
+            <div>我们的团队</div>
+            <div class="photo">
+                <img src="" />
+                <img src="" />
+                <img src="" />
+                <img src="" />
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>
+            <p>联系我们，获得更多产品有关信息</p>
+            <p>我们将在第一时间回复</p>
+        </div>
+        <div>
+            <p>TEL: +86 18888888888</p>
+            <P>Email: xxxxxxxxx@sjtu.edu.cn</P>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>过程演示-小样本攻击</title>
+    <link rel="stylesheet" href="{% static 'css/Process_Show.css' %}" />
+</head>
+
+<body>
+    <!-- 头部的盒子 -->
+    <header>
+        <h1>过程演示-小样本攻击</h1>
+    </header>
+
+    <!-- 页面主体部分 -->
+    <section class="mainbox">
+        <!-- 第一列 -->
+        <div class="column">
+            <div class="choice">
+                <h2>API选择</h2>
+                <h3>主动配合式</h3>
+                <!-- 选择主动配合式 -->
+                <form action="action/" method="post">
+                {% csrf_token %}
+                    {% for action_api in action_api_list %}
+                        <button name="btn" type="submit" formaction="action/{{ action_api.id }}/">{{ action_api.API }}</button>
+                    {% endfor %}
+
+                </form>
+                <h3>静默活体检测</h3>
+                <!-- 选择静默活体 -->
+                <form action="silence/" method="post">
+                    {% csrf_token %}
+                    {% for silence_api in silence_api_list %}
+                        <button name="btn" type="submit" formaction="silence/{{ silence_api.id }}/">{{ silence_api.NNname }}</button>
+                    {% endfor %}
+
+                </form>
+                <script>
+
+                    var list = document.getElementsByName('btn');
+                    for (let i = 0; i < list.length; i++) {
+                        list[i].addEventListener('click', function () {
+                            for (let i = 0; i < list.length; i++) {
+                                list[i].removeAttribute('class');
+                            }
+                            this.setAttribute('class', 'on')
+                        })
+                    }
+                </script>
+            </div>
+        </div>
+        <!-- 第二列 -->
+        <div class="column">
+            <div class="panel_video">
+                <h2>测试样本视频1</h2>
+                <div class="video video1"></div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel_video">
+                <h2>测试样本视频2</h2>
+                <div class="video video2"></div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel_video">
+                <h2>测试样本视频3</h2>
+                <div class="video video3"></div>
+                <div class="panel-footer"></div>
+            </div>
+        </div>
+        <!-- 第三列 -->
+        <div class="column">
+            <div class="panel_video">
+                <h2>测试样本视频4</h2>
+                <div class="video video4"></div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel_video">
+                <h2>测试样本视频5</h2>
+                <div class="video video5"></div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel_video">
+                <h2>测试样本视频6</h2>
+                <div class="video video6"></div>
+                <div class="panel-footer"></div>
+            </div>
+        </div>
+        <!-- 第四列 -->
+        <div class="column">
+            <!-- 开始小样本测试模块 -->
+            <div class="test">
+                <ul>
+                    <li>Click to Start:</li>
+                    <li>
+                        <button>start
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            <!-- 介绍测试过程模块 -->
+            <div class="text">这里介绍测试的补充说明，如参数含义等。</div>
+            <div class="panel_chart">
+                <h2>测试结果</h2>
+                <div></div>
+                <div class="panel-footer"></div>
+            </div>
+        </div>
+    </section>
+    <script src="{% static 'js/flexible.js' %}"></script>
+    <script src="{% static 'js/echarts.min.js' %}"></script>
+    <script src="{% static 'js/Process_Show.js' %}"></script>
+</body>
+
+</html>

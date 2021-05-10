@@ -1,0 +1,140 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>过程演示-小样本攻击</title>
+    <link rel="stylesheet" href="{% static 'css/Process_Show.css' %}" />
+</head>
+
+<body>
+<!-- 头部的盒子 -->
+<header>
+    <h1>过程演示-小样本攻击</h1>
+</header>
+
+<!-- 页面主体部分 -->
+<section class="mainbox">
+    <!-- 第一列 -->
+    <div class="column">
+        <div class="choice">
+            <h2>API选择</h2>
+            <h3>主动配合式</h3>
+            <!-- 选择主动配合式 -->
+
+            {% for action_api in action_api_list %}
+                <button name="btn" value="{{ action_api.id }}">{{ action_api.API }}</button>
+            {% endfor %}
+
+            <h3>静默活体检测</h3>
+            <!-- 选择静默活体 -->
+
+            {% for silence_api in silence_api_list %}
+                <button name="btn" value="{{ silence_api.id }}">{{ silence_api.NNname }}</button>
+            {% endfor %}
+
+            <script>
+                var list = document.getElementsByName('btn');
+                for (let i = 0; i < list.length; i++) {
+                    list[i].addEventListener('click', function () {
+                        for (let i = 0; i < list.length; i++) {
+                            list[i].removeAttribute('class');
+                        }
+                        this.setAttribute('class', 'on')
+                    })
+                }
+            </script>
+        </div>
+    </div>
+    <!-- 第二列 -->
+    <div class="column">
+        <form id="sample123" action="" method="post">
+            {% csrf_token %}
+        <div class="panel_video">
+            <button type="submit" name="sub1" class='sample-button' value="static/images/ae1.png">ae样本图片1</button>
+            <div class="video video1">
+                <img src="{% static "images/ae1.png" %}" alt="ae1-pic" style="width:100%;height:100%;">
+            </div>
+            <div class="panel-footer"></div>
+        </div>
+        <div class="panel_video">
+            <button type="submit" name="sub1" class='sample-button' value="static/images/dfl1.png">dfl样本图片1</button>
+            <div class="video video2">
+                <img src="{% static "images/dfl1.png" %}" alt="dfl1-pic" style="width:100%;height:100%;">
+            </div>
+            <div class="panel-footer"></div>
+        </div>
+        <div class="panel_video">
+            <button type="submit" name="sub1" class='sample-button' value="static/images/gan1.jpg">gan样本图片1</button>
+            <div class="video video3">
+                <img src="{% static "images/gan1.jpg" %}" alt="gan1-pic" style="width:100%;height:100%;">
+            </div>
+            <div class="panel-footer"></div>
+        </div>
+        </form>
+    </div>
+    <!-- 第三列 -->
+    <div class="column">
+        <form id="sample456" action="" method="post">
+            {% csrf_token %}
+            <div class="panel_video">
+                <button type="submit" name="sub1" class='sample-button' value="static/images/ae2.png">ae样本图片2</button>
+                <div class="video video1">
+                    <img src="{% static "images/ae2.png" %}" alt="ae2-pic" style="width:100%;height:100%;">
+                </div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel_video">
+                <button type="submit" name="sub1" class='sample-button' value="static/images/dfl2.png">dfl样本图片2</button>
+                <div class="video video2">
+                    <img src="{% static "images/dfl2.png" %}" alt="dfl2-pic" style="width:100%;height:100%;">
+                </div>
+                <div class="panel-footer"></div>
+            </div>
+            <div class="panel_video">
+                <button type="submit" name="sub1" class='sample-button' value="static/images/gan2.jpg">gan样本图片2</button>
+                <div class="video video3">
+                    <img src="{% static "images/gan2.jpg" %}" alt="gan2-pic" style="width:100%;height:100%;">
+                </div>
+                <div class="panel-footer"></div>
+            </div>
+        </form>
+    </div>
+    <!-- 第四列 -->
+    <div class="column">
+        <!-- 开始小样本测试模块 -->
+        <div class="test">
+            <ul>
+                <li>{{ score }}</li>
+                <li>
+                    <button>start
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <!-- 介绍测试过程模块 -->
+        <div class="text">
+            <p id="test_explain">这里介绍测试的补充说明，如参数含义等。</p>
+        </div>
+        <div class="panel_chart">
+            <h2>测试结果</h2>
+            <div>
+                <p id="test_result" style="color: #FFFFFF"></p>
+            </div>
+            <div class="panel-footer"></div>
+        </div>
+    </div>
+</section>
+<script src="{% static 'js/flexible.js' %}"></script>
+<script src="{% static 'js/echarts.min.js' %}"></script>
+<script src="{% static 'js/Process_Show.js' %}"></script>
+<script src="https://apps.bdimg.com/libs/jquery/2.1.4/jquery.min.js"></script>
+<script src="{% static 'js/process_silence.js' %}"></script>
+
+</body>
+
+</html>

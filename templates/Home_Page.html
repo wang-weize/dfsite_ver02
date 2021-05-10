@@ -1,0 +1,89 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页</title>
+    <link rel="stylesheet" href="{% static 'css/Home_Page.css' %}" />
+    <script src="{% static 'js/flexible.js' %}"></script>
+</head>
+
+<body>
+<h1 class="title">抗DEEPFAKE攻击性能分析</h1>
+<h2 class="subtitle">
+    我们将使用我们服务器上的攻击手段攻击你选择的API，并给出详细测试结果
+</h2>
+<!-- 动态背景图模块 -->
+<div class="map">
+    <!-- 中间的球体图 -->
+    <div class="map1"></div>
+    <div class="map2"></div>
+    <div class="map3"></div>
+</div>
+<section class="mainbox">
+
+    <div class="column">
+        <form action="api" method="post">
+            {% csrf_token %}
+        <h3>
+            主动配合式API选择
+        </h3>
+        <!-- API下拉选择模块 -->
+        <div class="select_api">
+            <select name="api_name">
+                {% for api in action_api_list %}
+                    <option value="{{ api.id }}">{{ api.API }}</option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+            <button class="api_button" type="submit">开 始 测 试</button>
+
+        </form>
+    </div>
+    <div class="column">
+        <form action="network" method="post">
+            {% csrf_token %}
+            <h3>
+                静默活体检测API选择
+            </h3>
+            <!-- 网络下拉选择模块 -->
+            <div class="select_net">
+                <select name="defense_name">
+                    {% for api in silence_api_list %}
+                        <option value="{{ api.id }}">{{ api.NNname }}</option>
+                    {% endfor %}
+
+                </select>
+            </div>
+                <button class="net_button" type="submit">开 始 测 试</button>
+        </form>
+    </div>
+    <div class="column">
+        <form action="some" method="post">
+            {% csrf_token %}
+            <h3>
+                自定义
+            </h3>
+            <div class="custom"></div>
+            <a href="Home_Page.html">
+                <button class="custom_button" type="submit">开 始 测 试</button>
+            </a>
+        </form>
+    </div>
+</section>
+<!-- 下方查看具体流程一行 -->
+<div class="show_line">
+    <div class="show_guide">点击以了解具体测试流程：</div>
+
+        <button onclick="window.location.href = 'process'" class="show_button" type="submit">点 击 查 看</button>
+
+</div>
+</body>
+
+</html>
